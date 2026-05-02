@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Strudel Local REPL</title>
+</head>
+<body>
+  <strudel-editor modules="/src/patterns.js"></strudel-editor>
+
+  <!-- Button to unlock WebAudio -->
+  <button id="start-audio" style="position: fixed; bottom: 20px; left: 20px;">
+    Start Audio
+  </button>
+
+  <script type="module">
+    import { play } from '@strudel/core'
+    import '@strudel/repl'
+
+    const btn = document.getElementById('start-audio')
+    btn.addEventListener('click', () => {
+      play('bd sn bd sn')  // unlock WebAudio
+      btn.style.display = 'none'
+    })
+  </script>
+</body>
+</html>
+
